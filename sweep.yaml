@@ -1,0 +1,26 @@
+# W&B sweep (Q3): 4 weight bit-widths x 3 activation bit-widths = 12 runs.
+#   wandb sweep sweep.yaml              -> prints a SWEEP_ID
+#   wandb agent <entity>/<project>/<SWEEP_ID>
+program: test.py
+method: grid
+project: mbv2-cifar10-compression
+metric:
+  name: packed_acc
+  goal: maximize
+parameters:
+  weight_quant_bits:
+    values: [8, 6, 4, 3]
+  activation_quant_bits:
+    values: [8, 6, 4]
+  first_last_bits:
+    value: 8
+  dw_bits:
+    value: 8
+  qat_epochs:
+    value: 2
+command:
+  - ${env}
+  - python
+  - ${program}
+  - ${args}
+  - --wandb
